@@ -1,78 +1,42 @@
-import { useState } from "react";
-import { createWithdrawal } from "../services/withdrawalService";
+"use client";
+
+import { motion } from "framer-motion";
+import WithdrawalForm from "../components/WithdrawalForm";
 
 export default function WithdrawalsPage() {
-  const [correspondentId, setCorrespondentId] = useState("");
-
-  const [amount, setAmount] = useState("");
-
-  const [channel, setChannel] = useState("");
-
-  const [message, setMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      const response = await createWithdrawal({
-        correspondent_id: correspondentId,
-        amount: Number(amount),
-        channel,
-      });
-
-      setMessage(`Retiro aprobado ✅ ID: ${response.id}`);
-    } catch (error: unknown) {
-      if (typeof error === "object" && error !== null && "response" in error) {
-        const err = error as {
-          response?: {
-            data?: {
-              detail?: string;
-            };
-          };
-        };
-
-        setMessage(err.response?.data?.detail || "Error inesperado");
-      } else {
-        setMessage("Error inesperado");
-      }
-    }
-  };
-
   return (
-    <div className="p-10">
-      <h1 className="text-2xl font-bold mb-6">Crear Retiro</h1>
+    <main className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center p-6">
+      {/* Círculos decorativos de fondo (opcional para estilo moderno) */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-900/10 rounded-full blur-[120px]" />
+      </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md">
-        <input
-          type="text"
-          placeholder="Correspondent ID"
-          value={correspondentId}
-          onChange={(e) => setCorrespondentId(e.target.value)}
-          className="border p-2 rounded"
-        />
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-10"
+      >
+        <h1 className="text-5xl font-extrabold tracking-tight mb-4">
+          Registro de retiros <span className="text-purple-500">PDP</span>
+        </h1>
+        <div className="h-1 w-20 bg-purple-600 mx-auto rounded-full" />
+        <p className="mt-4 text-gray-400 font-medium uppercase tracking-widest text-xs">
+          Sistema de Corresponsalía Bancaria
+        </p>
+      </motion.div>
 
-        <input
-          type="number"
-          placeholder="Monto"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          className="border p-2 rounded"
-        />
+      <WithdrawalForm />
 
-        <input
-          type="text"
-          placeholder="Canal"
-          value={channel}
-          onChange={(e) => setChannel(e.target.value)}
-          className="border p-2 rounded"
-        />
-
-        <button type="submit" className="border p-2 rounded">
-          Enviar
-        </button>
-      </form>
-
-      {message && <p className="mt-4">{message}</p>}
-    </div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+        className="mt-12 text-gray-500 text-sm italic"
+      >
+        Horario de atención: 07:00 AM — 07:00 PM
+      </motion.p>
+    </main>
   );
 }
