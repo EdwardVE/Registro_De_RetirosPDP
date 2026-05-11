@@ -15,10 +15,10 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-purple-500/20">
-            B
+            PDP
           </div>
           <span className="font-bold tracking-tighter text-xl text-white">
-            ADN <span className="text-purple-500">BANCARIO</span>
+            Registro de retiros <span className="text-purple-500">PDP</span>
           </span>
         </div>
 
