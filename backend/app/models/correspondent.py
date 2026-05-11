@@ -30,7 +30,11 @@ class Correspondent(Base):
         String(100),
         nullable=False
     )
-
+    current_balance = Column(
+        Numeric(12, 2),
+        nullable=False,
+        default=0
+    )
     daily_limit = Column(
         Numeric(12, 2),
         nullable=False

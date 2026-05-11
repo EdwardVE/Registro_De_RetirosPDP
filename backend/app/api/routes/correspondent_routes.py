@@ -25,7 +25,8 @@ def create_correspondent(
 ):
     new_correspondent = Correspondent(
         name=correspondent.name,
-        daily_limit=correspondent.daily_limit
+        daily_limit=correspondent.daily_limit,
+        current_balance=correspondent.current_balance
     )
 
     db.add(new_correspondent)

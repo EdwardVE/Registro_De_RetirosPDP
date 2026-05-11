@@ -40,6 +40,17 @@ def validate_amount(amount):
         raise HTTPException(
             status_code=400,
             detail=f"Monto permitido entre {MIN_AMOUNT} y {MAX_AMOUNT}"
+        )    
+def validate_balance(
+    correspondent,
+    amount
+):
+
+    if correspondent.current_balance < amount:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Saldo insuficiente"
         )
 def validate_block(correspondent):
 
@@ -155,9 +166,11 @@ def create_withdrawal(
 
     try:
 
-        validate_schedule()
+        # validate_schedule()
 
         validate_amount(withdrawal_data.amount)
+
+        validate_balance(correspondent, withdrawal_data.amount)
 
         validate_block(correspondent)
 
@@ -182,6 +195,8 @@ def create_withdrawal(
 
         db.add(new_withdrawal)
 
+        correspondent.current_balance -= withdrawal_data.amount
+        
         db.commit()
 
         db.refresh(new_withdrawal)
